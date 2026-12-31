@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/jovemassana/how-agents-fail/actions/workflows/tests.yml/badge.svg)](https://github.com/jovemassana/how-agents-fail/actions/workflows/tests.yml)
 
-**Ten ways an AI agent can go wrong, tried on a small example agent with two messages each. Telling it the rules took it from 33 to 57 right runs of 60 (20 messages, three runs each). For four of the ten, the tests were too easy to show anything.**
+**Ten ways an AI agent can go wrong, each tried with two messages on a small example agent. Telling it the rules took it from 33 to 57 right runs of 60 (20 messages, three runs each). For four of the ten, the tests were too easy to show anything.**
 
 Three of the ten, from the saved runs. Nobody had told the agent the house rules:
 
