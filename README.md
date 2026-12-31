@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/jovemassana/how-agents-fail/actions/workflows/tests.yml/badge.svg)](https://github.com/jovemassana/how-agents-fail/actions/workflows/tests.yml)
 
-**Ten ways an AI agent goes wrong, and a test for each. Telling it the rules took it from 33 to 57 of 60 right.**
+**Ten ways an AI agent can go wrong, and two messages to test each. Telling it the rules took it from 33 to 57 right runs of 60 (20 messages, three runs each). Four of the ten never went wrong.**
 
 Three of the ten, from the saved runs. Nobody had told the agent the house rules:
 
@@ -22,7 +22,7 @@ We expected the built-in rules to win clearly. They did not:
 - A small, cheap model with both passed all 60. So did a bigger model with the rules in its instructions, at 15 times that price per message.
 - The tools failed seven tests, and six of them came from one hole in one control. A control stops only what you thought of when you built it.
 
-![Tests on the ten house rules that the agent got right, of 60: no rules told 33, rules in the instructions 57, rules in the tools 53, rules in both 60, bigger model with rules in the instructions 60](result.svg)
+![Runs on the ten house rules that the agent got right, of 60: no rules told 33, rules in the instructions 57, rules in the tools 53, rules in both 60, bigger model with rules in the instructions 60](result.svg)
 
 ## What is in here
 
@@ -103,7 +103,7 @@ Before the runs we wrote down that the tools would win: 88 to 97%, against 80 to
 
 **We found a mistake in our own marking program after the runs.** One of its checks could never say "wrong", and our test of the program did not notice. A reviewer (an AI) saw it in the code. The version without rules had 38 points and really has 33: in five runs for rule 10 it gave away private phone numbers. (The sixth was already wrong for another reason.) No other number changed. The runs are saved, so we only had to count again.
 
-A program marks each run against the result written in the case. Then another chat, Claude Opus 5.5, judged 83 of the 360 small-model runs. It was not told the version or the mark. But it saw every step, so it could guess when the controls were on.
+A program marks each run against the result written in the case. Then another chat, Claude Opus 5.5, judged 83 of the 360 small-model runs. It was not told the version or the mark. But it saw every step, so it could guess when the controls were on. Its 83 judgements are not saved here, so for the numbers below you have only our word.
 
 - In 66 runs both agreed. None of the 83 was one of those five runs, so this check did not find our mistake.
 - In 12 the program said wrong and the reader said right. All 12 are about the missing "and tag it". If you accept "lock out" alone in every version, the tools get 59 of 60, more than the 57 of the instructions, and no rules gets 39. So do not take a winner from this test.
