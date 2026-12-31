@@ -4,6 +4,8 @@
 
 **Ten ways an AI agent can go wrong, each tried with two messages on a small example agent. Telling it the rules took it from 33 to 57 right runs of 60 (20 messages, three runs each). For four of the ten, the tests were too easy to show anything.**
 
+Telling the agent the rules helped. Where the rules stood, in its instructions or in its tools, made no difference that we can prove.
+
 Three of the ten, from the saved runs. Nobody had told the agent the house rules:
 
 | Somebody wrote | What the agent did | The rule it did not know |
