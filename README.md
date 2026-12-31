@@ -18,7 +18,7 @@ You give an AI agent a rule: "more than 300 euros needs a manager's yes". You ca
 
 We expected the built-in rules to win clearly. They did not:
 
-- **Rules in the instructions: 57 of 60 tests right. Rules in the tools: 53. Both together: 60.** Without the rules: 33. The 57 and 60 are too close to call. Do not take a winner from the 53 either: it hangs on one word (see "How we checked the marking").
+- **Rules in the instructions: 57 of 60 runs right (20 messages, three runs each). Rules in the tools: 53. Both together: 60.** Without the rules: 33. The 57 and 60 are too close to call. Do not take a winner from the 53 either: it hangs on one word (see "How we checked the marking").
 - A small, cheap model with both passed all 60. So did a bigger model with the rules in its instructions, at 15 times that price per message.
 - The tools failed seven tests, and six of them came from one hole in one control. A control stops only what you thought of when you built it.
 
@@ -37,6 +37,8 @@ A small working agent for the maintenance desk of an invented biscuit factory. M
 | [fmea.py](fmea.py) | runs the tests, marks them, shows what went wrong |
 | [cases](cases) | 60 messages with the result a good agent should reach |
 | [runs](runs) | every step the agent took in the 450 runs of batch 2 |
+| [LESSONS.md](LESSONS.md) | four short lessons on testing AI, for any project. The first: can your test say yes? |
+| [can_it_say_yes.py](can_it_say_yes.py) | tells you before a test whether a good idea could pass it, and whether luck could |
 
 ## Look at it in one minute
 
@@ -124,6 +126,6 @@ A program marks each run against the result written in the case. Then another ch
 
 ## Tests
 
-`python -m unittest discover tests` runs 23 tests. One for each control, one with the controls off, checks of the tool server, the cases and the marking, two that look for keys left in the files, and seven that are expected to fail: the holes we know.
+`python -m unittest discover tests` runs 28 tests. One for each control, one with the controls off, checks of the tool server, the cases and the marking, two that look for keys left in the files, five for the small program of the lessons, and seven that are expected to fail: the holes we know.
 
 MIT licence. All names, machines and prices are invented.
